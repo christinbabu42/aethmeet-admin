@@ -5,6 +5,9 @@ import api from "../../api/axios";
 export default function SupportContacts() {
   const [incomePhones, setIncomePhones] = useState([]);
   const [walletPhones, setWalletPhones] = useState([]);
+  const [walletSupportHeading, setWalletSupportHeading] = useState(
+  "30% discount Support"
+);
 
   const [incomeEmails, setIncomeEmails] = useState([]);
   const [walletEmails, setWalletEmails] = useState([]);
@@ -50,6 +53,9 @@ export default function SupportContacts() {
           setWalletEmails(
             Array.isArray(data.walletEmails) ? data.walletEmails : []
           );
+          setWalletSupportHeading(
+  data.walletSupportHeading || "30% discount Support"
+);
         }
       } catch (err) {
         if (mounted) {
@@ -215,12 +221,13 @@ export default function SupportContacts() {
     try {
       setSaving(true);
 
-      const res = await api.put("/admin/support-contacts", {
-        incomePhones,
-        walletPhones,
-        incomeEmails,
-        walletEmails,
-      });
+const res = await api.put("/admin/support-contacts", {
+  incomePhones,
+  walletPhones,
+  incomeEmails,
+  walletEmails,
+  walletSupportHeading: walletSupportHeading.trim(),
+});
 
       if (res.data?.success) {
         const data = res.data.data || {};
@@ -229,6 +236,9 @@ export default function SupportContacts() {
         setWalletPhones(data.walletPhones || []);
         setIncomeEmails(data.incomeEmails || []);
         setWalletEmails(data.walletEmails || []);
+        setWalletSupportHeading(
+  data.walletSupportHeading || "30% discount Support"
+);
 
         setSuccess("Support contacts saved successfully.");
       } else {
@@ -456,6 +466,29 @@ export default function SupportContacts() {
         setIncomePhoneInput
       )}
 
+{/* WALLET SUPPORT HEADING */}
+<section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+  <h3 className="text-lg font-bold text-slate-800">
+    Wallet Support Heading
+  </h3>
+
+  <p className="text-sm text-slate-500 mt-1 mb-5">
+    This heading will appear above the support contacts on the Wallet screen.
+  </p>
+
+  <input
+    type="text"
+    value={walletSupportHeading}
+    onChange={(e) => setWalletSupportHeading(e.target.value)}
+    placeholder="30% discount Support"
+    maxLength={80}
+    className="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-pink-500"
+  />
+
+  <p className="text-xs text-slate-400 mt-2">
+    Maximum 80 characters.
+  </p>
+</section>
       {/* WALLET PHONES */}
       {renderPhoneSection(
         "Wallet & Transaction Phone Numbers",
