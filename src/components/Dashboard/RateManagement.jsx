@@ -8,7 +8,8 @@ const RateManagement = () => {
     hostCoinValue: 0,
     platformCommissionRate: 0,
     giftCommissionRate: 0,
-    minimumWithdrawalAmount: 0 // ✅ NEW: Added to state
+    minimumWithdrawalAmount: 0, // ✅ NEW: Added to state
+    freeSignupCoins: 40
   });
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
@@ -28,7 +29,8 @@ const RateManagement = () => {
         hostCoinValue: response.data.hostCoinValue || 0.42,
         platformCommissionRate: response.data.platformCommissionRate || 0.15,
         giftCommissionRate: response.data.giftCommissionRate || 0.2,
-        minimumWithdrawalAmount: response.data.minimumWithdrawalAmount || 500 // ✅ NEW: Fetch logic
+        minimumWithdrawalAmount: response.data.minimumWithdrawalAmount || 500, // ✅ NEW: Fetch logic
+        freeSignupCoins: response.data.freeSignupCoins ?? 40
       });
       setLoading(false);
     } catch (err) {
@@ -52,6 +54,13 @@ const RateManagement = () => {
       return;
     }
 
+    if (
+      !Number.isInteger(config.freeSignupCoins) ||
+      config.freeSignupCoins < 0
+    ) {
+      showStatus('error', 'Free signup coins must be a non-negative integer');
+      return;
+    }
     setUpdating(true);
     setStatus({ type: '', message: '' });
 
@@ -66,8 +75,9 @@ const RateManagement = () => {
                 hostCoinValue: response.data.config.hostCoinValue,
                 platformCommissionRate: response.data.config.platformCommissionRate,
                 giftCommissionRate: response.data.config.giftCommissionRate,
-                minimumWithdrawalAmount: response.data.config.minimumWithdrawalAmount // ✅ NEW: Update state from response
-            });
+                minimumWithdrawalAmount: response.data.config.minimumWithdrawalAmount, // ✅ NEW: Update state from response
+                freeSignupCoins: response.data.config.freeSignupCoins ?? 40
+              });
         }
       }
     } catch (err) {
@@ -178,6 +188,47 @@ const RateManagement = () => {
             <span className="absolute right-4 top-3 text-gray-400 font-medium">INR</span>
           </div>
         </div>
+
+
+{/* Free Signup Coins */}
+<div className="space-y-2">
+  <label className="flex items-center gap-2 text-sm font-semibold text-gray-700">
+    <Gift size={16} className="text-green-600" />
+    Free Signup Coins
+    <span className="group relative">
+      <Info size={14} className="text-gray-400 cursor-help" />
+      <div className="absolute hidden group-hover:block bg-black text-white text-xs p-2 rounded w-56 -top-12 left-6 z-10 shadow-xl">
+        Number of free coins to award to every newly registered user.
+      </div>
+    </span>
+  </label>
+
+  <div className="relative">
+    <input
+      type="number"
+      min="0"
+      step="1"
+      value={config.freeSignupCoins}
+      onChange={(e) =>
+        setConfig({
+          ...config,
+          freeSignupCoins:
+            e.target.value === "" ? 0 : Number(e.target.value)
+        })
+      }
+      className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none transition-all pr-20"
+      required
+    />
+    <span className="absolute right-4 top-3 text-green-600 font-bold">
+      COINS
+    </span>
+  </div>
+
+  <p className="text-xs text-gray-500">
+    Free coins credited to new users after successful registration.
+  </p>
+</div>
+
 
         <hr className="border-gray-100" />
 

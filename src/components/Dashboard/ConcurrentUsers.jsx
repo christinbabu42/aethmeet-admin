@@ -208,6 +208,21 @@ const ConcurrentUsers = () => {
             </div>
 
 
+{/* HOST ONLINE */}
+<div className="bg-gradient-to-br from-emerald-500 to-emerald-700 p-6 rounded-2xl text-white shadow-lg">
+  <p className="text-sm opacity-80 font-semibold">
+    Host Online
+  </p>
+
+  <p className="text-4xl font-bold mt-3">
+    {data?.hostOnlineCount ?? 0}
+  </p>
+
+  <p className="text-xs mt-2 opacity-75">
+    Hosts marked as available online
+  </p>
+</div>
+
 {/* UNIQUE ACTIVE USERS - SELECTED DURATION */}
 <div className="bg-gradient-to-br from-indigo-500 to-indigo-700 p-6 rounded-2xl text-white shadow-lg">
   <p className="text-sm opacity-80 font-semibold">

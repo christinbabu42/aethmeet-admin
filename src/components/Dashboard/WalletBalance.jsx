@@ -252,13 +252,12 @@ export default function WalletBalance() {
                   </td>
 
                   <td className="p-4 text-right">
-                    <button
-                      disabled={user.role === "superadmin"}
-                      onClick={() => openAdjustment(user)}
-                      className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-300 text-white px-4 py-2 rounded-lg text-xs font-bold"
-                    >
-                      Manage Balance
-                    </button>
+<button
+  onClick={() => openAdjustment(user)}
+  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-bold"
+>
+  Manage Balance
+</button>
                   </td>
 
                 </tr>
